@@ -1,0 +1,24 @@
+#! /usr/bin/bash
+
+# go in the directory of current script
+SCRIPT=$(readlink -f "$0")
+SCRIPT_PATH=$(dirname $SCRIPT)
+cd $SCRIPT_PATH
+
+# Search target in arguments (beware case sensitive)
+TARGET=vs2022
+if [ $# -ge 1 ]; then
+	TARGET=$1
+fi
+
+# Search premake5.exe
+PREMAKE5_PATH=$SCRIPT_PATH/build_tools/premake5.exe
+if [ ! -f $PREMAKE5_PATH ]; then
+	echo "ERROR: fails to find premake5.exe in " $PREMAKE5_PATH
+fi
+
+# start premake
+LOG_FILENAME=generate-solution.log
+$PREMAKE5_PATH --verbose $TARGET --file=$SCRIPT_PATH/premake_scripts/premake5.lua 2>&1 | tee $LOG_FILENAME
+
+echo "output to file: " $LOG_FILENAME
