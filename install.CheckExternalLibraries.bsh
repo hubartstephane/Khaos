@@ -1,0 +1,4 @@
+#! /usr/bin/env bash
+
+APP_PATH=$(dirname $0)
+git clone --recursive https://github.com/hubartstephane/Khaos.CheckExternalLibraries.git $APP_PATH/code/additionnal/CheckExternalLibraries
