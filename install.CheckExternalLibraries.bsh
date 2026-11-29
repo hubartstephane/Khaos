@@ -1,4 +1,5 @@
 #! /usr/bin/env bash
 
-APP_PATH=$(dirname $0)
-git clone --recursive https://github.com/hubartstephane/Khaos.CheckExternalLibraries.git $APP_PATH/code/additionnal/CheckExternalLibraries
+SCRIPT=$(readlink -f "$0")
+SCRIPT_PATH=$(dirname $SCRIPT)
+git clone --recursive https://github.com/hubartstephane/Khaos.CheckExternalLibraries.git $SCRIPT_PATH/code/additionnal/CheckExternalLibraries
