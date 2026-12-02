@@ -1,0 +1,66 @@
+#! /usr/bin/env bash
+
+###########################################################################
+# Initialization
+###########################################################################
+
+SCRIPT=$(readlink -f "$0")
+SCRIPT_PATH=$(dirname $SCRIPT)
+
+###########################################################################
+# Functions
+###########################################################################
+
+function Title()
+{
+	echo "========================================================="
+	echo "== " $1
+	echo "========================================================="
+}
+
+function PacmanInstall()
+{
+	Title "Install $1"
+	sudo pacman -S --noconfirm $1
+}
+
+function ParuInstall()
+{
+	Title "Install $1"
+	paru -S --noconfirm $1
+}
+
+###########################################################################
+# Installation
+###########################################################################
+
+if [ "$#" -eq 0 ]; then
+	echo "usage: $0 -external -> build & install external"
+	echo "usage: $0 -exe      -> install some necessary executables"
+	echo "usage: $0 -tools    -> install some extra tools"
+else
+	for i in $* ; do
+		if [ "$i" == "-external" ] ; then
+			$SCRIPT_PATH/external/build-external-arch.bsh
+		fi
+		if [ "$i" == "-exe" ] ; then
+		
+			PacmanInstall premake
+			PacmanInstall codeblocks
+			PacmanInstall kdevelop
+			PacmanInstall cmake
+			PacmanInstall python
+			PacmanInstall dos2unix
+
+			ParuInstall codelite
+		fi
+		if [ "$i" == "-tools" ] ; then
+		
+			PacmanInstall blender
+			PacmanInstall krita
+			PacmanInstall vlc
+			PacmanInstall audacity
+			PacmanInstall tiled
+		fi		
+	done
+fi

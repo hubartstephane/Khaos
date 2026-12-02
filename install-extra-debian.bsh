@@ -1,0 +1,72 @@
+#! /usr/bin/env bash
+
+###########################################################################
+# Initialization
+###########################################################################
+
+SCRIPT=$(readlink -f "$0")
+SCRIPT_PATH=$(dirname $SCRIPT)
+
+###########################################################################
+# Functions
+###########################################################################
+
+function Title()
+{
+	echo "========================================================="
+	echo "== " $1
+	echo "========================================================="
+}
+
+function AptInstall()
+{
+	Title "Install $1"
+	sudo apt install $1 -y
+}
+
+###########################################################################
+# Installation
+###########################################################################
+
+if [ "$#" -eq 0 ]; then
+	echo "usage: $0 -external -> build & install external"
+	echo "usage: $0 -exe      -> install some necessary executables"
+	echo "usage: $0 -tools    -> install some extra tools"
+else
+	for i in $* ; do
+		if [ "$i" == "-external" ] ; then
+			$SCRIPT_PATH/external/build-external-arch.bsh
+		fi
+		if [ "$i" == "-exe" ] ; then
+		
+			AptInstall codelite
+			#AptInstall premake4
+			#AptInstall codeblocks
+			#AptInstall kdevelop
+			AptInstall cmake
+			AptInstall libpython3-all-dev
+			AptInstall dos2unix
+			
+			# Install Premake5
+			Title "Install Premake5"
+			PREMAKE5_URL=https://github.com/premake/premake-core/releases/download/v5.0.0-beta8/premake-5.0.0-beta8-linux.tar.gz
+			curl -L $PREMAKE5_URL --output $BASE_INSTALL_PATH/premake5.tar.gz  --ssl-no-revoke
+			mkdir -p $BASE_INSTALL_PATH/premake5_tmp
+			gunzip --stdout $BASE_INSTALL_PATH/premake5.tar.gz | tar -x -C $BASE_INSTALL_PATH/premake5_tmp
+			chmod a+x $BASE_INSTALL_PATH/premake5_tmp/premake5
+			sudo mv $BASE_INSTALL_PATH/premake5_tmp/premake5 /usr/bin
+			rm -fr $BASE_INSTALL_PATH/premake5_tmp
+			rm -fr $BASE_INSTALL_PATH/premake5.tar.gz
+		fi
+		if [ "$i" == "-tools" ] ; then
+		
+			AptInstall blender
+			AptInstall blender-data
+			AptInstall krita
+			AptInstall krita-data
+			AptInstall vlc
+			AptInstall audacity
+			AptInstall tiled
+		fi		
+	done
+fi

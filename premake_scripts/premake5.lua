@@ -5,7 +5,7 @@
 BUILD_TARGET         = _ACTION
 ROOT_PATH            = path.join(path.getdirectory(_SCRIPT), "..")
 SOLUTION_PATH        = path.join(ROOT_PATH, "solutions", BUILD_TARGET)
-EXTERNAL_PATH        = path.join(ROOT_PATH, "external")
+EXTERNAL_PATH        = path.join(ROOT_PATH, "external", "build")
 BUILD_PATH           = path.join(ROOT_PATH, "build", BUILD_TARGET)
 BUILD_TOOLS_PATH     = path.join(ROOT_PATH, "build_tools")
 ZIP_PATH             = path.join(ROOT_PATH, "zip")

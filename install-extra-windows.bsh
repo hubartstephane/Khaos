@@ -1,0 +1,57 @@
+#! /usr/bin/env bash
+
+###########################################################################
+# Initialization
+###########################################################################
+
+SCRIPT=$(readlink -f "$0")
+SCRIPT_PATH=$(dirname $SCRIPT)
+
+###########################################################################
+# functions
+###########################################################################
+
+function Title()
+{
+	echo "========================================================="
+	echo "== " $1
+	echo "========================================================="
+}
+
+###########################################################################
+# Configuration of wanted operations
+###########################################################################
+
+INSTALL_EXERNAL=1
+INSTALL_PREMAKE=1
+FINAL_CLEAN=1
+
+###########################################################################
+# External
+###########################################################################
+
+if [ $INSTALL_EXERNAL -gt 0 ] ; then
+	Title "Install External"
+	$SCRIPT_PATH/external/build-extra-windows.bsh
+fi
+
+###########################################################################
+# Premake
+###########################################################################
+
+if [ $INSTALL_PREMAKE -gt 0 ] ; then
+
+	Title "Install Premake5"
+    PREMAKE5_URL=https://github.com/premake/premake-core/releases/download/v5.0.0-beta8/premake-5.0.0-beta8-windows.zip
+	mkdir -p $SCRIPT_PATH/tmp/premake5_tmp
+	curl -L $PREMAKE5_URL --output $SCRIPT_PATH/tmp/premake5.zip  --ssl-no-revoke	
+	gunzip --stdout $SCRIPT_PATH/tmp/premake5.zip > $SCRIPT_PATH/build_tools/premake5.exe
+fi
+
+###########################################################################
+# Final Clean
+###########################################################################
+
+if [ $FINAL_CLEAN -gt 0 ] ; then
+	rm -fr $SCRIPT_PATH/tmp
+fi
