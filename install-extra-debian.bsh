@@ -35,7 +35,7 @@ if [ "$#" -eq 0 ]; then
 else
 	for i in $* ; do
 		if [ "$i" == "-external" ] ; then
-			$SCRIPT_PATH/external/build-external-arch.bsh
+			$SCRIPT_PATH/external/install-external-arch.bsh
 		fi
 		if [ "$i" == "-exe" ] ; then
 		
