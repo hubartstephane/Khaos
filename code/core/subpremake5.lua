@@ -1,6 +1,5 @@
 -- =============================================================================
--- ROOT_PATH/code/libraries
+-- ROOT_PATH/code/core
 -- =============================================================================
 
-build:ProcessSubPremake("core")
-build:ProcessSubPremake("additionnal")
+build:ProcessSubPremake("libraries")
