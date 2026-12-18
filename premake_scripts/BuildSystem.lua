@@ -23,7 +23,6 @@ function BuildSystem:DisplayInformation()
 	Log:Output("BUILD_TARGET       : " .. BUILD_TARGET)
 	Log:Output("ROOT_PATH          : " .. ROOT_PATH)
 	Log:Output("ZIP_PATH           : " .. ZIP_PATH)
-	Log:Output("EXTERNAL_PATH      : " .. EXTERNAL_PATH)
 	Log:Output("BUILD_TOOLS_PATH   : " .. BUILD_TOOLS_PATH)
 	Log:Output("COPY_SCRIPT        : " .. COPY_SCRIPT)
 	Log:Output("ZIP_SCRIPT         : " .. ZIP_SCRIPT)
@@ -88,18 +87,18 @@ end
 -- declare an external library (not described by any premake project)
 --------------------------------------------------------------------
 
-function BuildSystem:DeclareExternalLib(name)
+function BuildSystem:DeclareExternalLib(name, libdef, default_base_path)
 
 	local external_name = name
-	local base_path   = _G[name .. "_BASE_PATH"]	
-	local src_path    = _G[name .. "_PATH"]
-	local inc_path    = _G[name .. "_INC_PATH"]
-	local lib_path    = _G[name .. "_LIB_PATH"]
-	local lib_name    = _G[name .. "_LIB_NAME"]
-	local linkoptions = _G[name .. "_LINKOPTIONS"]
-	local tocopy      = _G[name .. "_TOCOPY"]
+	local base_path   = libdef.BASE_PATH
+	local src_path    = libdef.PATH
+	local inc_path    = libdef.INC_PATH
+	local lib_path    = libdef.LIB_PATH
+	local lib_name    = libdef.LIB_NAME
+	local linkoptions = libdef.LINKOPTIONS
+	local tocopy      = libdef.TOCOPY
 	
-	base_path = base_path or EXTERNAL_PATH
+	base_path = base_path or default_base_path
 
 	src_path = path.join(base_path, src_path)
 
@@ -136,6 +135,7 @@ function BuildSystem:DeclareExternalLib(name)
 	return result
 
 end
+
 
 --------------------------------------------------------------------
 -- function to create any kind of project
