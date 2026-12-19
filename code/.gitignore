@@ -1,9 +1,0 @@
-# ignore everything
-/*
-
-# only accept files for our own usage
-!/core
-!/external
-!/additionnal
-!/README.md
-!/.gitignore

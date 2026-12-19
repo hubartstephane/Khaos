@@ -2,5 +2,5 @@
 -- Khaos/code/additionnal
 -- =============================================================================
 
-build:ProcessSubPremake("*")
+build:ProcessSubPremake("*", true)
 
