@@ -1,8 +1,9 @@
 # ignore everything
 /*
 
-# only accepted directory is core
+# only accepted directory is 'core' and 'external' (which is a subdirectory)
 !/core
+!/external
 
 # authorize .gitignore itself
 !/.gitignore
