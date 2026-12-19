@@ -1,0 +1,7 @@
+# ignore everything
+/*
+
+# only accept files for our own usage
+!/subpremake5.lua
+!/README.md
+!/.gitignore
