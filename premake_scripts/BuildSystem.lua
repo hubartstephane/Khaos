@@ -34,28 +34,37 @@ end
 --------------------------------------------------------------------
 -- process a subpremake file (store then restore environment)
 --------------------------------------------------------------------
-function BuildSystem:ProcessSubPremake(dir_name, create_sub_group)
+function BuildSystem:ProcessSubPremake(dir_filters, create_sub_group)
 
-	Utility:ForEachElement(dir_name,
-		function(name)
-			Log:Output("SUBDIRECTORY [" .. name .. "]")
+	Utility:ForEachElement(dir_filters,
+		function(dir_filter)
+			local full_filter = path.join(ROOT_PATH, self.project_path, dir_filter)
+			for _, dir in ipairs(os.matchdirs(full_filter)) do
+				local subpremake_path = path.join(dir, "subpremake5.lua")
+				if os.isfile(subpremake_path) then
 
-			local env = self:StoreEnvironment({"current_group", "project_path", "project_name", "project_src_path", "project_build_path"})
+					local name = path.getbasename(dir)
 
-			Log:IncrementIndent()
+					Log:Output("SUBDIRECTORY [" .. name .. "]")
 
-			if (create_sub_group) then
-				self.current_group = path.join(self.current_group, name)
+					local env = self:StoreEnvironment({"current_group", "project_path", "project_name", "project_src_path", "project_build_path"})
+
+					Log:IncrementIndent()
+
+					if (create_sub_group) then
+						self.current_group = path.join(self.current_group, name)
+					end
+					self.project_name       = path.getbasename(name)
+					self.project_path       = path.join(self.project_path, path.getbasename(name))
+					self.project_src_path   = path.join(ROOT_PATH, self.project_path)
+					self.project_build_path = path.join(BUILD_PATH, self.project_path)
+					include(path.join(self.project_src_path, "subpremake5.lua"))
+
+					Log:DecrementIndent()
+
+					self:RestoreEnvironment(env)
+				end
 			end
-			self.project_name       = path.getbasename(name)
-			self.project_path       = path.join(self.project_path, path.getbasename(name))
-			self.project_src_path   = path.join(ROOT_PATH, self.project_path)
-			self.project_build_path = path.join(BUILD_PATH, self.project_path)
-			include(path.join(self.project_src_path, "subpremake5.lua"))
-
-			Log:DecrementIndent()
-
-			self:RestoreEnvironment(env)
 		end
 	)
 end
