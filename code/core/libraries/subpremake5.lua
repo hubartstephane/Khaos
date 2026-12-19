@@ -1,5 +1,5 @@
 -- =============================================================================
--- ROOT_PATH/code/core/libraries
+-- Khaos/code/core/libraries
 -- =============================================================================
 
-build:ProcessSubPremake("Khaos")
+build:ProcessSubPremake("*")
