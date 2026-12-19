@@ -4,6 +4,7 @@
 # only accepted directory is 'core' and 'external' (which is a subdirectory)
 !/core
 !/external
+!/README.md
 
 # authorize .gitignore itself
 !/.gitignore
