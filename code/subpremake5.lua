@@ -2,5 +2,5 @@
 -- ROOT_PATH/code
 -- =============================================================================
 
-build:ProcessSubPremake("core")
-build:ProcessSubPremake("external")
+build:ProcessSubPremake("*")
+
