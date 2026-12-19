@@ -1,0 +1,8 @@
+# ignore everything
+/*
+
+# only accepted directory is core
+!/core
+
+# authorize .gitignore itself
+!/.gitignore
